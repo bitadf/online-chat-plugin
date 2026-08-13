@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* ========== LIGHT MODE (your original colours, converted to OKLCH) ========== */
+:root {
+  --color-primary: oklch(0.65 0.22 280);     /* #8b5cf6 */
+  --color-accent: oklch(0.72 0.19 285);      /* #a78bfa */
+  --color-secondary: oklch(0.80 0.15 290);   /* #c4b5fd */
+  --color-bg-from: oklch(0.97 0.03 295);     /* #f5f3ff */
+  --color-bg-to: oklch(0.98 0.02 300);       /* #faf5ff */
+  --color-foreground: oklch(0.28 0.11 300);  /* #2d1b4e */
+  --color-muted: oklch(0.94 0.04 290);       /* #f3e8ff */
+  --color-border: oklch(0.88 0.05 280);      /* #ddd6fe */
+  --color-destructive: oklch(0.62 0.25 25);  /* #e11d48 */
+  --color-mint-500: oklch(0.72 0.11 178);    /* your mint */
+}
+
+/* ========== DARK MODE (your new hex colours, converted to OKLCH) ========== */
+.dark {
+  --color-primary: oklch(0.75 0.22 295);     /* #c084fc (Bright Purple) */
+  --color-accent: oklch(0.64 0.26 275);      /* #7c3aed (Medium Purple) */
+  --color-secondary: oklch(0.48 0.21 280);   /* #581c87 (Deep Purple) */
+  --color-bg-from: oklch(0.08 0.04 290);     /* #0a0118 */
+  --color-bg-to: oklch(0.14 0.06 285);       /* #1a0b2e */
+  --color-foreground: oklch(0.95 0.03 295);  /* #f3e8ff (Light Purple Text) */
+  --color-muted: oklch(0.32 0.10 290);       /* #3b1f5e (Dark Purple Muted) */
+  --color-border: oklch(0.38 0.18 280);      /* #4c1d95 (Purple Border) */
+  --color-destructive: oklch(0.68 0.25 22);  /* #f43f5e (Bright Rose) */
+  /* mint stays the same or you can override it */
+  --color-mint-500: oklch(0.72 0.11 178);
+}
+
+/* ========== BIND CSS VARIABLES TO TAILWIND UTILITIES ========== */
+@theme {
+  --color-primary: var(--color-primary);
+  --color-accent: var(--color-accent);
+  --color-secondary: var(--color-secondary);
+  --color-background-from: var(--color-bg-from);
+  --color-background-to: var(--color-bg-to);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-destructive: var(--color-destructive);
+  --color-mint-500: var(--color-mint-500);
+}
+
+/* ========== ENABLE CLASS-BASED DARK MODE ========== */
+@custom-variant dark (&:where(.dark, .dark *));
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button{
+  display: none;
+    -webkit-appearance: none;
+  
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+ .dropdown-container select {
+            /* for Firefox */
+            -moz-appearance: none;
+            /* for Safari, Chrome, Opera */
+            -webkit-appearance: none;
+ 
+  appearance: none;
+            
+}
+
+.dropdown-container select::-ms-expand {
+            display: none;
+}
+
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active,
+input:-webkit-autofill:focus {
+  
+    color: #555 !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--color-bg-to) inset !important;
+    -webkit-text-fill-color: var(--color-foreground) !important;
+}
+
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: 9999px;
+
+  /* creates spacing around thumb */
+
+  background-clip: content-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border);
+  background-clip: content-box;
+}
+.custom-scrollbar {
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-muted) transparent;
+}
